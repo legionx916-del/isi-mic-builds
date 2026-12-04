@@ -3,6 +3,56 @@
 APK packages for ISI MIC (`com.isimic.app`). Source, tests and the Omnexora Synapse
 orchestration layer live in [legionx916-del/isi-mic](https://github.com/legionx916-del/isi-mic).
 
+## 0.28.0 (versionCode 29) — persistent AI connection completion
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `0.28.0/isimic-0.28.0.apk.zip` | 16,110,562 bytes | `30d7c2f8ec4360c063246dc77d4d4703ff318a95cb8226b72cf6799fde7fa488` |
+| `0.28.0/isimic-0.28.0-debug.apk` | 16,585,381 bytes | see repo |
+
+101 unit tests, 0 failures; `:app:assembleDebug` succeeded; package `com.isimic.app`,
+signer `cb3cb1cd…71b905` (unchanged). Builds on 0.27.0 without removing anything.
+
+### One manager, extended in place
+
+`bridge/PersistentConnections.kt` remains the only connection registry. No second manager was
+added. It now carries the nine lifecycle states (`DISCOVERED`, `ONBOARDING`,
+`AUTHORIZATION_REQUIRED`, `CONNECTED`, `RESTORING`, `AVAILABLE`, `TEMPORARILY_UNAVAILABLE`,
+`REAUTHORIZATION_REQUIRED`, `DISCONNECTED`), the integration kind (`bridge voice session`,
+`screen handoff`, `text only`, `no audio integration`), a per-connection `userDisconnected`
+flag, and `lastVerifiedAt`.
+
+`refreshConnections()` runs from `AppState.init` on every launch: it persists `RESTORING` for
+authorized apps, then evaluates each one on its own — installed, authorized, microphone
+permission, bridge reachable — and saves the result. If the process dies mid-restore the next
+launch sees `RESTORING` and restores again instead of assuming success.
+
+`connectOnce` records `DISCOVERED → ONBOARDING → CONNECTED`. `Reconnect` (now labelled
+Reauthorize / Reconnect / Recheck by state) calls `restoreOne`, which changes exactly one entry.
+`Disconnect` keeps the authorization and sets `DISCONNECTED`; `Remove` deletes one entry only.
+Old saved state names (`RECONNECTING`, `UNAVAILABLE`, `AUTHORIZATION_EXPIRED`,
+`PERMISSION_REQUIRED`) still load through `ConnectionState.fromStored`.
+
+### Voice stays a per-conference fact
+
+`ConnectionRules.mayClaimLiveVoice(kind, verifiedThisSession, framesThisSession)` is the only
+path to a voice claim: the integration must carry voice, be verified in this conference, and have
+frames behind it. `participationLabel` names everything else honestly — `text only`,
+`screen handoff only`, `voice not verified this session`. No saved connection is ever shown as
+listening.
+
+### Grid
+
+Page one is now the drawn two rows of four; overflow flows to page two in order, and the dock,
+folders and widgets are preserved (`LauncherLayout.packedTwoRows`, applied once on load).
+
+### What could not be verified
+
+No phone, emulator or KVM here, and no provider key or bridge agent, so the A–G persistence
+scenarios (reopen, second conference, reboot, app disabled, permission revoked, one participant
+disconnected, remaining participants restored) were **not executed on a device**, and no real
+two-way audio was observed. Only the rule-level unit tests above ran.
+
 ## 0.27.0 (versionCode 27) — the five AIs sit in the top voice row
 
 | File | Size | SHA-256 |
