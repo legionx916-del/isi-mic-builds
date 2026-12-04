@@ -3,6 +3,38 @@
 APK packages for ISI MIC (`com.isimic.app`). Source, tests and the Omnexora Synapse
 orchestration layer live in [legionx916-del/isi-mic](https://github.com/legionx916-del/isi-mic).
 
+## 0.19.0 (versionCode 20)
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `0.19.0/isimic-0.19.0.apk.zip` | 16,061,729 bytes | `fd70808772b4e2404e97f9e7ab1eb93df67a46baa82c18e63f93cc3a743a2d94` |
+| `0.19.0/isimic-0.19.0-debug.apk` | 16,825,245 bytes | `cfa9731102e5459329e948fab3cd9f89f785879f550096e995b849a9af1c38d8` |
+
+Built with `:app:testDebugUnitTest :app:assembleDebug`; 71 unit tests passing, 0 failures.
+Same package `com.isimic.app`, minSdk 26, targetSdk 34 and the same signing key as 0.15.0–0.18.0,
+so it installs over the previous build.
+
+### What is in 0.19.0 — one message, the whole panel
+
+- The app now opens on the room with a single composer. Type or dictate your request and press
+  **Send to ISI**; the relay runs by itself.
+- ISI asks AI #1 (the anchor) first. Your request and that answer go to every other participant.
+  AI #2's reply is relayed back to AI #1 through ISI, and AI #3, AI #4… get the same baseline.
+- ISI then cross-reviews every remaining pair in both directions, delta-only, in the fixed order
+  3↔4, 1↔2, 1↔4, 2↔3, 1↔3, 2↔4 for four slots. Any other panel size generates its pairs
+  automatically, so a fifth participant needs no code change.
+- The anchor merges the positions into one answer that is shown and, if enabled, spoken. Each hop
+  is one real provider call recorded as a message envelope with its round, pair id, delta flag,
+  parent envelope and telemetry; a seat that does not answer is reported as degraded, never faked.
+- The controls that used to fill the screen — rounds, parallel round, chair check, speak replies,
+  participant selection and the voice meeting — are still there under **Options**.
+- Omnexora and the two AI divisions are unchanged from 0.18.0.
+
+### Install
+
+1. Download `0.19.0/isimic-0.19.0.apk.zip` and unzip it, or download the APK directly.
+2. Tap the APK, allow install from this source if Android asks, then Install.
+
 ## 0.18.0 (versionCode 19)
 
 | File | Size | SHA-256 |
