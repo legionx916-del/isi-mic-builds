@@ -3,6 +3,30 @@
 APK packages for ISI MIC (`com.isimic.app`). Source, tests and the Omnexora Synapse
 orchestration layer live in [legionx916-del/isi-mic](https://github.com/legionx916-del/isi-mic).
 
+## 0.27.0 (versionCode 27) — the five AIs sit in the top voice row
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `0.27.0/isimic-0.27.0.apk.zip` | 16,104,597 bytes | `f1bb7fc8e5afb3897d9b33d6c894ace3217579a44891974c5dfdaf497bb20c0c` |
+| `0.27.0/isimic-0.27.0-debug.apk` | 16,838,587 bytes | see repo |
+
+89 unit tests, 0 failures; `:app:assembleDebug` succeeded; package `com.isimic.app`,
+signer `cb3cb1cd…71b905` (unchanged).
+
+### Matches the blueprint's top bar
+
+The row flanking **Speak** is now the leadership AIs themselves — **ChatGPT, Claude, Gemini, Grok,
+Copilot** — instead of whatever app happened to be in the room. Two sit left of Speak and three
+right, each with its real app icon (or its monogram when the app is not installed), the gold
+top-division ring, and a green dot when it is installed. Tapping one opens that AI directly.
+
+Because those five are now at the top, the duplicate "TOP AI DIVISION · LEADERSHIP" row that used
+to sit above the bottom strip is gone from the home screen; the division itself is unchanged and
+still listed in Directory. The bottom production strip (Emergent, GitHub, Base44, Freebuff,
+AI Studio) is untouched.
+
+The search pill's G is green and its right-hand camera icon is now a lens, as drawn.
+
 ## 0.26.0 (versionCode 26) — connect once, restored automatically
 
 | File | Size | SHA-256 |
