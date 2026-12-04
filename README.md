@@ -1,3 +1,18 @@
+## 0.28.1 (versionCode 30) — launch crash fixed
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `0.28.1/isimic-0.28.1.apk.zip` | 16,110,606 bytes | `8fc0ca840e77439b72300092e13a09eb30f699c9e9644b01de42f9deb4f5255b` |
+| `0.28.1/isimic-0.28.1-debug.apk` | 16,585,393 bytes | `406642fbdd5f03d750754ac265887fe1e5e5d4869d5606c4c8c89f9aa4b7ba4e` |
+
+The 0.28.0 build closed as soon as it opened. `ui/AppState.kt` restored saved AI connections
+from an `init` block that runs before the `savedConnections` property delegate is constructed,
+so constructing `AppState` threw a `NullPointerException` on every launch. The restore now runs
+from the later init block, after every piece of connection state exists; nothing else changed.
+
+101 unit tests, 0 failures; `:app:assembleDebug` succeeded; package `com.isimic.app`,
+signer `cb3cb1cd…71b905` (unchanged). Saved connections, grid, layout and preferences are kept.
+
 # ISI MIC builds
 
 APK packages for ISI MIC (`com.isimic.app`). Source, tests and the Omnexora Synapse
