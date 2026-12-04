@@ -3,6 +3,46 @@
 APK packages for ISI MIC (`com.isimic.app`). Source, tests and the Omnexora Synapse
 orchestration layer live in [legionx916-del/isi-mic](https://github.com/legionx916-del/isi-mic).
 
+## 0.22.0 (versionCode 22) — no app switching, continuous voice
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `0.22.0/isimic-0.22.0.apk.zip` | 16,079,425 bytes | `3f72cdc072b217144d16cd10316c3419bc982263e4058ac54c85a57150eafb7c` |
+| `0.22.0/isimic-0.22.0-debug.apk` | 16,554,537 bytes | `291386fbd4f947a16875befd8866b39b5bcd6c5400136dc3ca124b1c4d91534a` |
+
+Built with `:app:testDebugUnitTest :app:assembleDebug`; 71 unit tests passing, 0 failures.
+Same package `com.isimic.app` and the same signing key as 0.15.0–0.20.0.
+
+### What changed
+
+- **The room never opens another app.** Participants are API seats only. The screen bridge is no
+  longer wired into the conference at all, so a turn cannot launch another AI app, type into it, or
+  leave you backspacing out of it. Auto-join is off, so opening a chat app does not add it either.
+- **Screen handoff is off by default.** The Live Voice Quick Connect card has an explicit
+  "Screen handoff (opens the app)" switch, off. While it is off, tapping LIVE VOICE opens nothing
+  and says so. Nothing in the room ever flips it.
+- **Speak is one continuous loop.** Tap the microphone once: ISI listens, runs the panel, speaks the
+  answer, then reopens the microphone by itself. There is no pause and no second tap between turns.
+  Tap the microphone again to stop. Hands-free listening can be turned off under Options.
+- The earlier 180-second wait for a hand-bridged app is gone; the room uses the normal timeout.
+- Everything else is preserved: layout, widgets, badges, launcher role, two divisions, Omnexora.
+
+### What it needs
+
+The AI seats answer over their own API connections, so at least one key must be stored in Setup
+(OpenAI, Anthropic, Gemini, xAI, or a local OpenAI-compatible server). Without a key the room says
+so instead of opening an app.
+
+**Android cannot give one app another app's chat window in the background.** There is no supported
+API for reading or typing into a third-party AI app while ISI stays in front. That is why the room
+uses API seats for hands-free voice.
+
+### Install
+
+1. Download `0.22.0/isimic-0.22.0.apk.zip` and unzip it, or download the APK directly.
+2. Tap the APK, allow install from this source if Android asks, then Install.
+3. Add at least one provider key in Setup, then open Live and tap the microphone once.
+
 ## 0.20.0 (versionCode 21) — Android launcher upgrade
 
 | File | Size | SHA-256 |
