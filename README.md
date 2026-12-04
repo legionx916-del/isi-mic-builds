@@ -3,6 +3,42 @@
 APK packages for ISI MIC (`com.isimic.app`). Source, tests and the Omnexora Synapse
 orchestration layer live in [legionx916-del/isi-mic](https://github.com/legionx916-del/isi-mic).
 
+## 0.25.0 (versionCode 25) — no API key required for app-based live talk
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `0.25.0/isimic-0.25.0.apk.zip` | 16,085,123 bytes | `56a2caf34ced0ccb53113bbd673af5dffc8b5592906e6cf0b473832f681b39b6` |
+| `0.25.0/isimic-0.25.0-debug.apk` | 16,561,009 bytes | see repo |
+
+83 unit tests, 0 failures; `:app:assembleDebug` succeeded; package `com.isimic.app`,
+signer `cb3cb1cd…71b905` (unchanged).
+
+### API keys are optional again
+
+0.24.0 made the microphone open the audio room only when a credentialed API seat existed. That is
+reversed. `MicRouter` now opens Live Talk when **any** of these is true:
+
+1. a bridge address is set (installed AI app, signed in as you — **no key**),
+2. installed AI apps were detected on the phone — Live Talk opens for them and says how to carry
+   their audio without a credential,
+3. an optional direct-API seat has a key.
+
+Text dictation is now the last resort, only on a phone with no AI app, no bridge and no key, and
+its message points at those key-free options instead of asking for a key. The text room's refusal
+message was reworded the same way, and the Directory copy now calls API seats optional.
+
+### The distinction that is not papered over
+
+Dropping keys does not give ISI another app's microphone or speaker. An installed app participates
+through the bridge agent (the address it prints), and its card stays `LIMITED_COMPATIBILITY` until
+frames have crossed both ways. If you tap the microphone with apps installed but no bridge running,
+Live Talk opens and tells you to start the agent — it does not pretend the app joined.
+
+### Checks
+
+Unit tests cover all four routing cases (bridge, installed apps, optional key, nothing at all).
+No device or bridge was available here, so no real two-way audio was observed in this workspace.
+
 ## 0.24.0 (versionCode 24) — the microphone opens the audio room
 
 | File | Size | SHA-256 |
