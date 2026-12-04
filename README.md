@@ -3,6 +3,43 @@
 APK packages for ISI MIC (`com.isimic.app`). Source, tests and the Omnexora Synapse
 orchestration layer live in [legionx916-del/isi-mic](https://github.com/legionx916-del/isi-mic).
 
+## 0.26.0 (versionCode 26) — connect once, restored automatically
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `0.26.0/isimic-0.26.0.apk.zip` | 16,097,942 bytes | `e0e3b85ebe4d93d4d532056a5ee81cd7a603eee60a42bf8b81b70c8bcdd813bc` |
+| `0.26.0/isimic-0.26.0-debug.apk` | 16,573,297 bytes | see repo |
+
+89 unit tests, 0 failures; `:app:assembleDebug` succeeded; package `com.isimic.app`,
+signer `cb3cb1cd…71b905` (unchanged).
+
+### Persistent AI connections
+
+New `bridge/PersistentConnections.kt` keeps `ai_connections.json` in the app's private files:
+package, label, integration type, whether its voice can be carried, authorization flag, last
+successful connection and current state. It stores **no password, cookie or token from another
+app** — only what ISI is allowed to know.
+
+- **Connect once** on any detected app saves the authorization. Joining an app in the room saves it
+  too, so ordinary use never asks again.
+- **On every launch** `refreshConnections()` recomputes each saved app: still installed?
+  authorization still granted? microphone permission still held? bridge transport configured?
+  The result is `connected`, `reconnecting`, `temporarily unavailable`, `authorization expired` or
+  `permission required`.
+- **A revoked microphone permission no longer resets your AI list**: it shows
+  `permission required` for the affected entries and leaves the others alone.
+- **Controls**: Reconnect, Disconnect (keeps the save), Remove (forgets it). Disconnecting one app
+  never touches another.
+- **A saved connection is not a live session.** The card says so, and the room still requires
+  frames in both directions before it reports `TWO_WAY_VOICE_VERIFIED`, so an interrupted stream
+  is never presented as still running.
+
+### What is still true
+
+Android can revoke permissions or sign a user out of another app at any time; when that happens
+the entry moves to `authorization expired` and only that app needs attention. No API key is
+required for any of this.
+
 ## 0.25.0 (versionCode 25) — no API key required for app-based live talk
 
 | File | Size | SHA-256 |
