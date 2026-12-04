@@ -3,6 +3,48 @@
 APK packages for ISI MIC (`com.isimic.app`). Source, tests and the Omnexora Synapse
 orchestration layer live in [legionx916-del/isi-mic](https://github.com/legionx916-del/isi-mic).
 
+## 0.20.0 (versionCode 21) — Android launcher upgrade
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `0.20.0/isimic-0.20.0.apk.zip` | 16,077,683 bytes | `518532d371d9c73c62ca19457c3ecda0c3143b11acf14687e285cd6f5d0a69a0` |
+| `0.20.0/isimic-0.20.0-debug.apk` | 16,552,405 bytes | `cbf993d47fcc3188f930a21b4358fe24d20cd63e9d4c81b77e4e20e8789aa2e6` |
+
+Built with `:app:testDebugUnitTest :app:assembleDebug`; 71 unit tests passing, 0 failures.
+Same package `com.isimic.app`, minSdk 26, targetSdk 34 and the same signing key as 0.15.0–0.19.0.
+
+### What is in 0.20.0 — launcher upgrade on the existing app
+
+- **Every Android profile:** the launcher now discovers launchable activities through
+  `LauncherApps` from the personal profile and every work/secondary profile Android exposes, and
+  launches on the profile that owns the icon. The drawer shows profile chips only when the phone
+  actually has more than one.
+- **Deep shortcuts:** long-pressing an app (home or drawer) lists the shortcuts that app publishes
+  through `ShortcutManager`, with its real icon, and launches them through `LauncherApps`.
+- **Contact search:** the launcher search now finds contacts by name or number (only with the
+  contacts permission granted) and offers Call and Text.
+- **Live discovery:** installs, removals, updates and profile changes refresh the grid immediately
+  through `LauncherApps.Callback`, instead of waiting for a restart.
+- Unchanged and preserved: the saved layout (pages, folders, dock, widget ids, grid, wallpaper),
+  notification badges, the ISI Live Voice header, the two AI divisions, Omnexora, and the Home role
+  request from 0.19.0 and earlier.
+
+### What this build cannot do, stated plainly
+
+- It cannot read another launcher's private layout: Android exposes no API for copying folders and
+  widget positions out of a third-party launcher. Your ISI layout is preserved across upgrades;
+  a fresh install starts from the seeded arrangement and your installed apps.
+- It targets API 34 because only the Android 34 platform is installed in this build environment;
+  API 37 cannot be compiled here.
+- It was built and unit-tested, not installed on a device here. Live profile, shortcut, contact and
+  widget behaviour still needs a real phone to confirm.
+
+### Install
+
+1. Download `0.20.0/isimic-0.20.0.apk.zip` and unzip it, or download the APK directly.
+2. Tap the APK, allow install from this source if Android asks, then Install.
+3. Press Home and choose ISI MIC; the launcher asks Android for the Home role when it does not hold it.
+
 ## 0.19.0 (versionCode 20)
 
 | File | Size | SHA-256 |
