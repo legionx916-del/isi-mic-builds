@@ -3,6 +3,45 @@
 APK packages for ISI MIC (`com.isimic.app`). Source, tests and the Omnexora Synapse
 orchestration layer live in [legionx916-del/isi-mic](https://github.com/legionx916-del/isi-mic).
 
+## 0.24.0 (versionCode 24) — the microphone opens the audio room
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `0.24.0/isimic-0.24.0.apk.zip` | 16,084,827 bytes | `a502bc3b8e35e98e3ebc977ce3b077cfa80f2186b08aacce3b2a9d5a78d8ac87` |
+| `0.24.0/isimic-0.24.0-debug.apk` | 16,561,061 bytes | see repo |
+
+82 unit tests, 0 failures; `:app:assembleDebug` succeeded; package `com.isimic.app`,
+signer `cb3cb1cd…71b905` (same key as every earlier build).
+
+### The route is now audio first
+
+Before: microphone → speech recognition → text prompt → text answer → TTS.
+
+Now, whenever at least one realtime voice seat has a stored credential:
+
+```
+microphone → AudioRecord PCM → RealtimeMeeting per-seat adapter
+           → remote AI audio → AudioBus mix-minus fan-out → AudioTrack
+```
+
+`RealtimeMeeting.join()` is what the microphone button calls. It captures with `AudioRecord`,
+opens each vendor's realtime voice socket, plays their audio through its own `AudioTrack`, and
+fans every voice into every other seat's input on one 20 ms room clock. The meeting screen replaces
+the composer, so nothing is dictated and no other app opens.
+
+Speech recognition survives only as the fallback, and it now says so in the notice:
+"Text dictation: no realtime voice seat has a credential…". It is never labelled live voice.
+
+### Still true, and still not faked
+
+- A seat is `TWO_WAY_VOICE_VERIFIED` only when frames have crossed in both directions; an open
+  socket shows `SESSION_ESTABLISHED`.
+- Installed apps that expose no voice interface stay `LIMITED_COMPATIBILITY`; Android gives no way
+  to inject audio into another app's call.
+- No device or key here, so the acceptance test (real inbound AI audio) has not been run. The
+  routing, capture, mixing and playback code is the existing, unchanged engine; what changed is
+  which path the button takes and how it is described.
+
 ## 0.23.0 (versionCode 23) — verified voice status, no text posing as voice
 
 | File | Size | SHA-256 |
