@@ -3,6 +3,37 @@
 APK packages for ISI MIC (`com.isimic.app`). Source, tests and the Omnexora Synapse
 orchestration layer live in [legionx916-del/isi-mic](https://github.com/legionx916-del/isi-mic).
 
+## 0.23.0 (versionCode 23) — verified voice status, no text posing as voice
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `0.23.0/isimic-0.23.0.apk.zip` | 16,084,492 bytes | `6ff3fbf2f43c58bd8f95966ffee48d80853a75126332615d051d5a620821c1c0` |
+| `0.23.0/isimic-0.23.0-debug.apk` | 16,559,761 bytes | see repo |
+
+Built with `:app:testDebugUnitTest :app:assembleDebug`; 79 unit tests passing, 0 failures.
+Same package `com.isimic.app` and the same signing key as every earlier build.
+
+### What changed
+
+- **Only proven two-way audio is called live voice.** Every participant now carries one of
+  `INSTALLED`, `LAUNCHED`, `SESSION_ESTABLISHED`, `AUDIO_RECEIVING`, `AUDIO_TRANSMITTING`,
+  `TWO_WAY_VOICE_VERIFIED`, `LIMITED_COMPATIBILITY`, `BLOCKED`. The status is computed from the
+  room bus's own frame counters — frames the seat received from the room and frames of its voice
+  the bus distributed back — never from a socket being open or from a text reply arriving.
+- **The room shows the evidence.** Each participant card prints what was proven ("live voice",
+  "one-way audio only", "session open, no audio yet") and its frame counts, and the summary counts
+  "two-way voice seats" separately from "sessions open".
+- **The microphone's foreground-service label no longer says "live voice"** while the room is a
+  text exchange; it says "microphone".
+- The speech-to-speech meeting itself is unchanged: one room clock, one mix-minus stream per seat,
+  native realtime sockets where the vendor offers them.
+
+### What it does not claim
+
+An installed app with no voice interface cannot become a two-way participant, and the build does
+not pretend otherwise. Verification needs a real session: at least one stored provider key and a
+joined meeting. No device, no key, no frames means no `TWO_WAY_VOICE_VERIFIED` — by design.
+
 ## 0.22.0 (versionCode 22) — no app switching, continuous voice
 
 | File | Size | SHA-256 |
