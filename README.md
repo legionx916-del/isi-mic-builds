@@ -1,3 +1,33 @@
+## 0.28.2 (versionCode 31) — release reliability foundation
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `0.28.2/isimic-0.28.2.apk.zip` | 16,123,184 bytes | `529a3d7816ca5a1335175655a3dcda32b0f71053f6fb417913dc997f0e5c9dfd` |
+| `0.28.2/isimic-0.28.2-debug.apk` | 16,598,501 bytes | `6de9092adf5f8e6f5a77f817cda82471308bb79117296dc20ef29d7f0cffb105` |
+
+Startup failures are now caught before publication and device crashes are diagnosable without
+Android Studio.
+
+- **Startup smoke test** (Robolectric): builds the real `IsiMicApp`, `AppContainer`, every store,
+  `AppState`, and both `MainActivity` and `HomeActivity` to RESUMED with rendered content.
+  Proven against the real bug: reintroducing the 0.28.0 line fails 3 tests.
+- **Local crash capture**: version, build, Android, device, exception, thread, initialization stage
+  and scrubbed stack trace, bounded to 10 records in `filesDir/diagnostics/crashes.json`, written
+  through the existing atomic `JsonFile`. Credential-shaped text is redacted before writing.
+- **Setup → Diagnostics**: view, share, copy and clear; sharing uses the existing FileProvider and
+  happens only when the user taps.
+- **Release gate**: `scripts/release-gate.sh` runs tests, verifies package identity and signer,
+  installs, launches, and fails if the process dies or logs a fatal exception. Without a device it
+  exits 4 and prints RELEASE NOT VERIFIED. CI (`.github/workflows/release-gate.yml`) adds an
+  emulator launch job and runs the on-device startup tests.
+
+123 unit tests, 0 failures; `:app:assembleDebug` succeeded; package `com.isimic.app`, signer
+`cb3cb1cd…71b905` (unchanged). Installs over 0.28.1 and keeps layouts, connections and settings.
+
+**Device launch not verified from the build environment**: no phone or emulator was attached. The
+local gate run stopped at the device step by design. See
+`docs/RELEASE_RELIABILITY_0.28.2.md` in the source repository.
+
 ## 0.28.1 (versionCode 30) — launch crash fixed
 
 | File | Size | SHA-256 |
